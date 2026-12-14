@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niva — Interior Design Project System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="mark" aria-label="Niva">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+          <path d="M7 25V10l9-6 9 6v15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 25v-7h8v7M7 25h18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span>niva</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="projects">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+          <span>Projects</span>
+        </button>
+        <button class="nav-item" data-view="clients">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.87M16 3.13a3.5 3.5 0 0 1 0 6.75"/></svg>
+          <span>Clients</span>
+        </button>
+      </nav>
+      <div class="rail-foot">
+        <p class="rail-label">Mini project</p>
+        <p class="rail-tech">Java JDBC + MySQL</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Interior design studio</p>
+          <h1>Project workspace</h1>
+        </div>
+        <button class="btn-primary" id="btn-new-project">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          New project
+        </button>
+      </header>
+
+      <section class="stats" id="stats">
+        <div class="stat"><span class="stat-label">Total projects</span><strong id="stat-total">0</strong></div>
+        <div class="stat"><span class="stat-label">In progress</span><strong id="stat-progress">0</strong></div>
+        <div class="stat"><span class="stat-label">Completed</span><strong id="stat-done">0</strong></div>
+        <div class="stat"><span class="stat-label">Total budget</span><strong id="stat-budget">₹0</strong></div>
+      </section>
+
+      <!-- PROJECTS VIEW -->
+      <section class="view" id="view-projects">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Projects</h2>
+              <p class="panel-sub">Track every room from plan to handover.</p>
+            </div>
+            <div class="filters" id="filters">
+              <button class="filter active" data-status="">All</button>
+              <button class="filter" data-status="PLANNED">Planned</button>
+              <button class="filter" data-status="IN_PROGRESS">In progress</button>
+              <button class="filter" data-status="COMPLETED">Completed</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Client</th>
+                  <th>Room</th>
+                  <th>Style</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Due</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="project-rows">
+                <tr><td colspan="8" class="empty">Loading projects…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="detail" id="detail">
+          <div class="detail-empty" id="detail-empty">
+            <div class="detail-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10.5V21h14V10.5"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <p class="detail-empty-title">Select a project</p>
+            <p class="detail-empty-text">Click a row to see details and manage materials.</p>
+          </div>
+          <div class="detail-body" id="detail-body" hidden>
+            <div class="detail-head">
+              <div>
+                <p class="detail-label" id="detail-room"></p>
+                <h3 id="detail-title"></h3>
+                <p class="detail-client" id="detail-client"></p>
+              </div>
+              <div class="detail-actions">
+                <select id="detail-status" class="status-select">
+                  <option value="PLANNED">Planned</option>
+                  <option value="IN_PROGRESS">In progress</option>
+                  <option value="COMPLETED">Completed</option>
+                </select>
+                <button class="icon-btn danger" id="btn-delete-project" title="Delete project" aria-label="Delete project">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-field"><span>Style</span><strong id="detail-style"></strong></div>
+              <div class="detail-field"><span>Budget</span><strong id="detail-budget"></strong></div>
+              <div class="detail-field"><span>Start</span><strong id="detail-start"></strong></div>
+              <div class="detail-field"><span>Due</span><strong id="detail-due"></strong></div>
+            </div>
+            <p class="detail-notes" id="detail-notes"></p>
+
+            <div class="materials">
+              <div class="materials-head">
+                <div>
+                  <h4>Materials / cost</h4>
+                  <p class="materials-sub">Items used for this project.</p>
+                </div>
+                <p class="materials-total">Total: <strong id="material-total">₹0</strong></p>
+              </div>
+              <div class="material-list" id="material-list"></div>
+              <form class="material-form" id="material-form">
+                <input id="mat-name" placeholder="Material name" required>
+                <input id="mat-qty" type="number" min="0" step="0.1" placeholder="Qty" required>
+                <input id="mat-cost" type="number" min="0" step="0.01" placeholder="Unit cost (₹)" required>
+                <button type="submit" class="btn-small">Add</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTS VIEW -->
+      <section class="view" id="view-clients" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Clients</h2>
+              <p class="panel-sub">People you are designing for.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Name</th><th>Phone</th><th>Email</th><th>City</th><th></th></tr>
+              </thead>
+              <tbody id="client-rows">
+                <tr><td colspan="5" class="empty">Loading clients…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel add-client-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Add client</h2>
+              <p class="panel-sub">Create a client before assigning a project.</p>
+            </div>
+          </div>
+          <form id="client-form" class="form-grid">
+            <label class="field"><span>Name *</span><input id="c-name" required placeholder="Client name"></label>
+            <label class="field"><span>Phone</span><input id="c-phone" placeholder="9876543210"></label>
+            <label class="field"><span>Email</span><input id="c-email" type="email" placeholder="name@example.com"></label>
+            <label class="field"><span>City</span><input id="c-city" placeholder="Chennai"></label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save client</button>
+            </div>
+          </form>
+          <p class="form-msg" id="client-msg"></p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>JDBC + MySQL mini project</span>
+        <span id="footer-status">Connecting…</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- NEW PROJECT MODAL -->
+  <div class="modal" id="project-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">New project</p>
+          <h2 id="modal-title">Create a design project</h2>
+        </div>
+        <button class="icon-btn" id="modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="project-form" class="form-grid">
+        <label class="field span-2"><span>Project title *</span><input id="p-title" required placeholder="e.g. 2BHK Living Room Makeover"></label>
+        <label class="field"><span>Client *</span>
+          <select id="p-client" required></select>
+        </label>
+        <label class="field"><span>Status</span>
+          <select id="p-status">
+            <option value="PLANNED">Planned</option>
+            <option value="IN_PROGRESS">In progress</option>
+            <option value="COMPLETED">Completed</option>
+          </select>
+        </label>
+        <label class="field"><span>Room type *</span>
+          <select id="p-room">
+            <option>Living Room</option><option>Bedroom</option><option>Kitchen</option>
+            <option>Bathroom</option><option>Balcony</option><option>Office</option>
+            <option>Dining</option><option>Full Home</option>
+          </select>
+        </label>
+        <label class="field"><span>Style *</span>
+          <select id="p-style">
+            <option>Modern</option><option>Contemporary</option><option>Minimal</option>
+            <option>Traditional</option><option>Industrial</option><option>Bohemian</option>
+            <option>Scandinavian</option>
+          </select>
+        </label>
+        <label class="field"><span>Budget (₹) *</span><input id="p-budget" type="number" min="0" step="1000" required placeholder="250000"></label>
+        <label class="field"><span>Start date</span><input id="p-start" type="date"></label>
+        <label class="field"><span>Due date</span><input id="p-due" type="date"></label>
+        <label class="field span-2"><span>Notes</span><textarea id="p-notes" rows="3" placeholder="Client preference, materials, constraints…"></textarea></label>
+        <div class="form-actions span-2">
+          <button type="button" class="btn-ghost" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary">Create project</button>
+        </div>
+      </form>
+      <p class="form-msg" id="project-msg"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
